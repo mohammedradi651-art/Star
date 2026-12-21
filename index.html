@@ -53,8 +53,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, #F9F6FF 0%, #FCFCFF 100%);
-      transition: opacity 0.35s ease-out, visibility 0.35s ease-out;
+      gap: 22px;
+      background: #ffffff;
+      transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
     }
 
     #star-splash.hidden {
@@ -63,60 +64,46 @@
       pointer-events: none;
     }
 
-    .star-splash-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding: 24px;
-      text-align: center;
-    }
-
     .star-splash-logo {
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       border-radius: 22px;
       object-fit: cover;
-      box-shadow: 0 12px 30px rgba(15, 76, 175, 0.16);
+      box-shadow: 0 10px 28px rgba(15, 76, 175, 0.14);
       background: #ffffff;
     }
 
-    .star-splash-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #0F172A;
-      margin: 0;
+    .star-splash-bar {
+      width: 150px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 76, 175, 0.14);
+      overflow: hidden;
+      position: relative;
     }
 
-    .star-splash-subtitle {
-      font-size: 13.5px;
-      color: #64748B;
-      margin: 0;
+    .star-splash-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0F4CAF, #2054CE);
+      animation: star-bar-slide 1.15s ease-in-out infinite;
     }
 
-    .star-splash-spinner {
-      width: 34px;
-      height: 34px;
-      margin-top: 6px;
-      border: 3.5px solid rgba(15, 76, 175, 0.16);
-      border-top-color: #0F4CAF;
-      border-radius: 50%;
-      animation: star-spin 0.85s linear infinite;
-    }
-
-    @keyframes star-spin {
-      to { transform: rotate(360deg); }
+    @keyframes star-bar-slide {
+      0% { left: -45%; }
+      50% { left: 40%; }
+      100% { left: 100%; }
     }
   </style>
 </head>
 <body>
-  <div id="star-splash" aria-label="جاري تحميل ستار موبايل">
-    <div class="star-splash-card">
-      <img class="star-splash-logo" src="icons/Icon-192.png" alt="ستار موبايل">
-      <h1 class="star-splash-title">ستار موبايل</h1>
-      <p class="star-splash-subtitle">جاري تجهيز النظام، يرجى الانتظار...</p>
-      <div class="star-splash-spinner"></div>
-    </div>
+  <div id="star-splash" aria-label="جاري التحميل">
+    <img class="star-splash-logo" src="icons/Icon-192.png" alt="Star Mobile">
+    <div class="star-splash-bar"></div>
   </div>
   <script>
     (function () {
