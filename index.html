@@ -32,16 +32,107 @@
 
   <title>ستار موبايل</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F9F6FF;
+      font-family: 'Almarai', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    #star-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #F9F6FF 0%, #FCFCFF 100%);
+      transition: opacity 0.35s ease-out, visibility 0.35s ease-out;
+    }
+
+    #star-splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .star-splash-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .star-splash-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(15, 76, 175, 0.16);
+      background: #ffffff;
+    }
+
+    .star-splash-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0;
+    }
+
+    .star-splash-subtitle {
+      font-size: 13.5px;
+      color: #64748B;
+      margin: 0;
+    }
+
+    .star-splash-spinner {
+      width: 34px;
+      height: 34px;
+      margin-top: 6px;
+      border: 3.5px solid rgba(15, 76, 175, 0.16);
+      border-top-color: #0F4CAF;
+      border-radius: 50%;
+      animation: star-spin 0.85s linear infinite;
+    }
+
+    @keyframes star-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="star-splash" aria-label="جاري تحميل ستار موبايل">
+    <div class="star-splash-card">
+      <img class="star-splash-logo" src="icons/Icon-192.png" alt="ستار موبايل">
+      <h1 class="star-splash-title">ستار موبايل</h1>
+      <p class="star-splash-subtitle">جاري تجهيز النظام، يرجى الانتظار...</p>
+      <div class="star-splash-spinner"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      function hideSplash() {
+        var el = document.getElementById('star-splash');
+        if (el && !el.classList.contains('hidden')) {
+          el.classList.add('hidden');
+          setTimeout(function () {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 400);
+        }
+      }
+      window.addEventListener('flutter-first-frame', hideSplash);
+      setTimeout(hideSplash, 15000);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
