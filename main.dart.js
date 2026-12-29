@@ -167113,7 +167113,7 @@ b4=l
 b6=a1
 b7=b4.a
 b8=b6.a
-if(B.c.b5(b4.b-b6.b+1000*(b7-b8),1e6)<15){s=8
+if(B.c.b5(b4.b-b6.b+1000*(b7-b8),1e6)<45){s=8
 break}p=13
 b4=J.d(h,"p")
 if(b4==null)b4=J.d(h,"phone")
@@ -167933,70 +167933,71 @@ return B.b.bA(r,s==null?"":s)},
 $S:33}
 A.axF.prototype={
 $1(a){return this.aoC(a)},
-aoC(a8){var s=0,r=A.p(t.a),q,p=this,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7
-var $async$$1=A.l(function(a9,b0){if(a9===1)return A.m(b0,r)
-for(;;)switch(s){case 0:a6=p.b
+aoC(b5){var s=0,r=A.p(t.a),q,p=this,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4
+var $async$$1=A.l(function(b6,b7){if(b6===1)return A.m(b7,r)
+for(;;)switch(s){case 0:b3=p.b
 s=3
-return A.c(a8.vD(0,a6,t.P),$async$$1)
-case 3:a7=b0
-if(a7.gda()){d=J.cZ(a7)
-d=d==null?null:J.d(d,"list")
-d=!t.j.b(d)}else d=!0
-if(d){s=1
-break}d=J.cZ(a7)
-d.toString
-c=t.z
-o=A.ea(t.j.a(J.d(d,"list")),!0,c)
+return A.c(b5.vD(0,b3,t.P),$async$$1)
+case 3:b4=b7
+if(b4.gda()){c=J.cZ(b4)
+c=c==null?null:J.d(c,"list")
+c=!t.j.b(c)}else c=!0
+if(c){s=1
+break}c=J.cZ(b4)
+c.toString
+b=t.z
+o=A.ea(t.j.a(J.d(c,"list")),!0,b)
 n=!1
-for(m=0,d=t.f,b=p.c,a=p.d;m<J.au(o);++m){l=J.d(o,m)
-if(d.b(l)){a0=J.d(l,"id")
-a1=a0==null?null:J.A(a0)
-k=a1==null?"":a1
-a0=J.d(l,"rcpt")
-a2=a0==null?null:J.A(a0)
-j=a2==null?"":a2
-a0=J.d(l,"transid")
-a3=a0==null?null:J.A(a0)
-i=a3==null?"":a3
-a0=!0
-if(!J.h(k,b))if(!J.h(k,a))if(!J.h(j,b))if(!J.h(j,a))a0=J.au(i)!==0&&J.h(i,a)
-if(a0){h=A.bb(l,t.N,c)
-d=J.d(h,"s")
-a4=d==null?null:J.A(d)
-g=a4==null?"":a4
-d=p.e
-J.ao(h,"s",d)
+for(m=0,c=t.f,a=p.c,a0=p.d,a1=t.N,a2=p.e,a3=a2!=="completed",a4=a2==="\u062c\u0627\u0647\u0632",a5=!a4,a6=a2==="pending";m<J.au(o);++m){l=J.d(o,m)
+if(c.b(l)){a7=J.d(l,"id")
+a8=a7==null?null:J.A(a7)
+k=a8==null?"":a8
+a7=J.d(l,"rcpt")
+a9=a7==null?null:J.A(a7)
+j=a9==null?"":a9
+a7=J.d(l,"transid")
+b0=a7==null?null:J.A(a7)
+i=b0==null?"":b0
+a7=!0
+if(!J.h(k,a))if(!J.h(k,a0))if(!J.h(j,a))if(!J.h(j,a0))a7=J.au(i)!==0&&J.h(i,a0)
+if(a7){h=A.bb(l,a1,b)
+a7=J.d(h,"s")
+b1=a7==null?null:J.A(a7)
+g=b1==null?"":b1
+f=J.h(J.d(h,"refunded"),!0)
+if(J.h(g,"failed")||f)a7=!a3||!a5||a6
+else a7=!1
+if(a7)continue
+J.ao(h,"s",a2)
 J.ao(h,"r",p.f)
-f=p.w
-if(f!=null&&f.length!==0)J.ao(h,"note",f)
-b=p.x
-if(b!=null)J.ao(h,"pd",b.hS())
-b=p.y
-if(b!=null)b.aX(0,new A.axE(h))
+e=p.w
+if(e!=null&&e.length!==0)J.ao(h,"note",e)
+c=p.x
+if(c!=null)J.ao(h,"pd",c.hS())
+c=p.y
+if(c!=null)c.aX(0,new A.axE(h))
 J.ao(o,m,h)
 n=!0
-b=J.d(h,"t")
-if(b!=null)p.a.c=J.A(J.d(h,"t"))
-b=J.d(h,"a")
-if(typeof b=="number")p.a.d=A.ff(J.d(h,"a"))
-b=p.a
-a=b.c
-a5=!0
-if(!A.bW(a,"\u062a\u063a\u0630\u064a\u0629",0)){a=b.c
+c=J.d(h,"t")
+if(c!=null)p.a.c=J.A(J.d(h,"t"))
+c=J.d(h,"a")
+if(typeof c=="number")p.a.d=A.ff(J.d(h,"a"))
+c=p.a
+a=c.c
+b2=!0
+if(!A.bW(a,"\u062a\u063a\u0630\u064a\u0629",0)){a=c.c
 if(!A.bW(a,"\u0625\u064a\u062f\u0627\u0639",0)){a=J.d(h,"cat")
 a=J.A(a==null?"":a)
 if(!A.bW(a,"\u0625\u064a\u062f\u0627\u0639",0)){a=J.d(h,"type")
 a=J.A(a==null?"":a)
-a=A.bW(a,"deposit",0)}else a=a5
-a5=a}}e=a5
+a=A.bW(a,"deposit",0)}else a=b2
+b2=a}}d=b2
 a=!1
-if(p.as)if(J.h(g,"pending"))d=(d==="completed"||d==="\u062c\u0627\u0647\u0632")&&!e
-else d=a
-else d=a
-if(d)b.b=!0
+if(p.as)if(J.h(g,"pending"))a=(!a3||a4)&&!d
+if(a)c.b=!0
 break}}}if(n){p.a.a=!0
-d=$.fh().eX()
-a8.eW(0,a6,A.Q(["list",o,"lastUpdated",new A.dn(d,d)],t.N,c))}case 1:return A.n(q,r)}})
+c=$.fh().eX()
+b5.eW(0,b3,A.Q(["list",o,"lastUpdated",new A.dn(c,c)],a1,b))}case 1:return A.n(q,r)}})
 return A.o($async$$1,r)},
 $S:144}
 A.axE.prototype={
